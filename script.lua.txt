@@ -1,0 +1,27 @@
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+
+local function getNearestCoin()
+    local nearestCoin = nil
+    local shortestDistance = math.huge
+
+    for _, obj in pairs(workspace:GetChildren()) do
+        if obj.Name == "Coin" then 
+            local distance = (hrp.Position - obj.Position).Magnitude
+            if distance < shortestDistance then
+                nearestCoin = obj
+                shortestDistance = distance
+            end
+        end
+    end
+    return nearestCoin
+end
+
+while true do
+    local coin = getNearestCoin()
+    if coin then
+        hrp.CFrame = CFrame.new(coin.Position)
+    end
+    task.wait(0.1) 
+end
